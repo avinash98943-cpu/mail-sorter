@@ -24,9 +24,9 @@ for email, answer in zip(subjects, answers):
     if set(reply.split(", ")) == set(answer.split(", ")):
         correct = correct + 1
     for tag in reply.split(","):
-        tags = reply.split(", ")
-    if "Other" in tags and len(tags) > 1:
-        print("NEEDS REVIEW")
         if tag.strip() not in ["Claim", "Renewal", "Other"]:
             print("NEEDS REVIEW")
+    tags = reply.split(", ")
+    if "Other" in tags and len(tags) > 1:
+        print("NEEDS REVIEW")
 print("Score:", correct, "of", len(subjects))
